@@ -1,4 +1,7 @@
 # STC15W201S or STC15W204s Servo Tester
+
+[Youtube video](https://youtu.be/PeiHmFXbdEg)
+
 This is an experimental servo driver I built to learn more about the internals of this 8051 based mcu. The program is written for the SDCC compiler. It uses the 16 bit timer2 for creating the servo pulses. Since this mcu doesn't have an AD converter the pot position is read using the mcu comparator to monitor the discharging of a capacitor. The program was developed using the 16 pin STC15W204s which has 4 k of memory. This allowed some serial print routines to display the debug and calibration info. It works pretty well but I'm not claiming it's a great servo tester. It's just a learning exercise.
 
  Timer 2s only mode is 16 bit auto reload. When the timer is running and you write to it's TL2 and TH2 registers, the values are written to it's reload registers .It is set to generate interrupts when it rolls over from 65535 to 0 . When the rollover happens the timer is loaded from the reload registers. So if the timer is running and you write to its count registers your setting up the values that will be loaded when the next overflow occurs.
@@ -17,5 +20,11 @@ C = .2 uF = .000 000 2 Farad
 5 * .002 seconds = .010 seconds or 10 milliseconds
 That's the amount of time needed to make sure the cap is fully charged.
 
+![Pot Cap](https://github.com/Rick-100/STC15W201s-servo-tester/blob/main/Images/pot_cap.png)
+
  
   I had a lot of problems with servo jitter when I was using my development board. I think the problems are caused by the routing of the power wires to the servo. The final version I soldered up on a piece of perf board doesn't have any jitter but I did add a 1N5819 diode to buffer the mcu from the power sags caused by the servo. I'm not sure if the diode is needed. I tried bread boarding the circuit but I never could get it to work without extreme jittering.
+![Schematic](https://github.com/Rick-100/STC15W201s-servo-tester/blob/main/Images/schematic.png)
+
+
+
