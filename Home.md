@@ -8,6 +8,14 @@ This is an experimental servo driver I built to learn more about the internals o
  
  To read the pot position a .2 uF capacitor is charged through the pot. Its then discharged through the pot while the voltage is monitored by the CMP+ pin. It's compared to the BGV (band gap voltage) which is selected as CMP-. When CMP+ drops below CMP- a flag is set. The flag is poled in a while loop that increments a counter until the flag is set. The result is a 16 bit count. The BGV voltage is not specified in the English data sheet. It's only mentioned in the comparator section. From other mcu data sheets I think it might be around 1.2 Volts but that's just a guess. 
  
- The 16 bit value you get from reading the pot needs to be mapped to the 1500 count range needed for the timer 2 registers. To do this I used the Arduino map function shown on the Arduino website. It uses long variables and it's the routine that eats up most of the 1 K of memory. 
+ The 16 bit value you get from reading the pot needs to be mapped to the 1500 count range needed for the timer 2 registers. To do this I used the Arduino map function shown on the Arduino website. It uses long variables and it's the routine that eats up most of the 1 K of memory.
+
+Since the foreground task has to write to variables used by the interrupt routine, the interrupt routine sets a flag at the start of the 19 mS low pulse. This allows the foreground program to do the time critical read pot routine without being interrupted. The 2 byte servo pulse length variable is then updated. As long as the read pot length doesn't take to long the variable will be updated without being interrupted. The math for the capacitor charging is:
+R = 10K = 10000 ohms
+C = .2 uF = .000 000 2 Farad
+10000 * .0000002 = .002 seconds
+5 * .002 seconds = .010 seconds or 10 milliseconds
+That's the amount of time needed to make sure the cap is fully charged.
+
  
   I had a lot of problems with servo jitter when I was using my development board. I think the problems are caused by the routing of the power wires to the servo. The final version I soldered up on a piece of perf board doesn't have any jitter but I did add a 1N5819 diode to buffer the mcu from the power sags caused by the servo. I'm not sure if the diode is needed. I tried bread boarding the circuit but I never could get it to work without extreme jittering.
