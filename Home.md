@@ -22,6 +22,11 @@ That's the amount of time needed to make sure the cap is fully charged.
 
 ![Pot Cap](https://github.com/Rick-100/STC15W201s-servo-tester/blob/main/Images/pot_cap.png)
 
+I've also included a program that's used for reading the pot and sending the results out the software serial port at 2400 baud. This is used to adjust the values in the map function call so the value returned is between 0 and 1500. You need this since the values returned from reading the pot depend on your actual capacitor and variable resistor values. You could also just use trial and error. In the line:
+
+**conv_val = map((long)pot_val,0, 1750, 0, 1500); //dev board **
+
+adjust the 1750 value until you get the desired servo travel. 
  
   I had a lot of problems with servo jitter when I was using my development board. I think the problems are caused by the routing of the power wires to the servo. The final version I soldered up on a piece of perf board doesn't have any jitter but I did add a 1N5819 diode to buffer the mcu from the power sags caused by the servo. I'm not sure if the diode is needed. I tried bread boarding the circuit but I never could get it to work without extreme jittering.
 ![Schematic](https://github.com/Rick-100/STC15W201s-servo-tester/blob/main/Images/schematic.png)
