@@ -24,7 +24,7 @@ That's the amount of time needed to make sure the cap is fully charged.
 
 I've also included a program that's used for reading the pot and sending the results out the software serial port at 2400 baud. This is used to adjust the values in the map function call so the value returned is between 0 and 1500. You need this since the values returned from reading the pot depend on your actual capacitor and variable resistor values. You could also just use trial and error. In the line:
 
-**conv_val = map((long)pot_val,0, 1750, 0, 1500); //dev board **
+conv_val = map((long)pot_val,0, 1750, 0, 1500); //dev board 
 
 adjust the 1750 value until you get the desired servo travel. 
  
