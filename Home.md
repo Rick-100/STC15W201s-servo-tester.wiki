@@ -14,11 +14,17 @@ This is an experimental servo driver I built to learn more about the internals o
  The 16 bit value you get from reading the pot needs to be mapped to the 1500 count range needed for the timer 2 registers. To do this I used the Arduino map function shown on the Arduino website. It uses long variables and it's the routine that eats up most of the 1 K of memory.
 
 Since the foreground task has to write to variables used by the interrupt routine, the interrupt routine sets a flag at the start of the 19 mS low pulse. This allows the foreground program to do the time critical read pot routine without being interrupted. The 2 byte servo pulse length variable is then updated. As long as the read pot length doesn't take to long the variable will be updated without being interrupted. The math for the capacitor charging is:
+
 R = 10K = 10000 ohms
+
 C = .2 uF = .000 000 2 Farad
+
 10000 * .0000002 = .002 seconds
+
 5 * .002 seconds = .010 seconds or 10 milliseconds
+
 That's the amount of time needed to make sure the cap is fully charged.
+
 
 ![Pot Cap](https://github.com/Rick-100/STC15W201s-servo-tester/blob/main/Images/pot_cap.png)
 
